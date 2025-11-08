@@ -35,11 +35,11 @@
       overflow:hidden;
     }
 
-    /* background image (replace url with your image) */
+    /* background image */
     .intro__bg {
       position:absolute;
       inset:0;
-      background-image: url('assets/intro-bg-placeholder.jpg'); /* <-- Replace with the second picture you gave (cup image) */
+      background-image: url('assets/intro-bg.jpg');
       background-size: cover;
       background-position: center;
       filter: contrast(1) saturate(.9);
@@ -55,26 +55,19 @@
     .intro__content {
       position:relative;
       z-index:2;
-      max-width:1100px;
+      max-width:900px;
       padding: 60px 20px;
       display:flex;
       align-items:center;
+      justify-content:center;
       gap:40px;
       width:100%;
     }
 
-    .intro__cup {
-      flex:1 1 40%;
-      min-height:300px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      opacity:0.98;
-    }
-
     .intro__text {
-      flex:1 1 50%;
+      flex:1 1 100%;
       padding: 10px 20px;
+      text-align:center;
     }
 
     .intro__title {
@@ -261,13 +254,6 @@
     <div class="intro__overlay"></div>
 
     <div class="intro__content">
-      <div class="intro__cup">
-        <!-- intentionally small decorative placeholder (not required) -->
-        <!-- You can remove this or place a small product image -->
-        <img src="assets/cup-placeholder.png" alt="cup" style="max-width:320px; width:60%; filter: drop-shadow(0 10px 30px rgba(0,0,0,.5));">
-        <!-- replace cup placeholder if desired -->
-      </div>
-
       <div class="intro__text">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
           <h1 class="intro__title">MORNING BOOST, EVERY SIP</h1>
@@ -341,21 +327,28 @@
       <!-- EXPANDING CARDS (3 cards) -->
       <h2 class="center">Discover Pao e Cafe</h2>
       <section class="cards" id="expandingCards">
-        <div class="section one active" style="background-image: url('assets/card-brand-placeholder.jpg');">
+        <div class="section one active" style="background-color:#1b7a3b;">
           <div class="card-label">Brand Identity</div>
           <div class="inner-text">
-            <p>Our brand brings authentic Brazilian warmth and community. (Replace with your copy.)</p>
+            <div style="position:relative; padding:20px;">
+              <div style="border: 4px solid rgba(255,255,255,0.4); padding:25px; border-radius:12px; backdrop-filter:blur(2px); background:rgba(0,0,0,0.2);">
+                <p style="margin:0;">Our brand brings authentic Brazilian warmth and community. Every element reflects the vibrant culture and passion that goes into every cup we serve.</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="section two" style="background-image: url('assets/card-yt-placeholder.jpg');">
+        <div class="section two" style="background-image: url('assets/youtube-banner.png'); background-size:cover; background-position:center;">
           <div class="card-label">YouTube Channel</div>
           <div class="inner-text">
-            <p>Visit our channel for weekly cafe tours and brewing tips. (Add link later.)</p>
+            <p>Visit our channel for weekly cafe tours and brewing tips.</p>
+            <a href="https://youtube.com/@pao_e_cafe?si=QjMyVM-lytECqsGY" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:15px; padding:12px 24px; background:#ff0000; color:#fff; text-decoration:none; border-radius:6px; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,0.3); transition:transform 0.2s ease;">
+              Visit Our YouTube
+            </a>
           </div>
         </div>
 
-        <div class="section three" style="background-image: url('assets/card-tagline-placeholder.jpg');">
+        <div class="section three" style="background-color:#0b4da2;">
           <div class="card-label">Our Tagline</div>
           <div class="inner-text">
             <p>Morning Boost, Every Sip — authentic flavors and cozy visuals.</p>
@@ -522,527 +515,3 @@
     });
   </script>
 </body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Pao e Cafe — Prototype</title>
-  <style>
-    /* -------------------------
-       GLOBAL / BASE
-       ------------------------- */
-    * { box-sizing: border-box; }
-    html,body { height:100%; }
-    body {
-      margin:0;
-      font-family: "Verdana", Geneva, Tahoma, sans-serif;
-      color:#222;
-      background:#fafafa;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-    }
-    h1,h2,h3 { margin:0 0 8px 0; }
-    .center { text-align:center; }
-
-    /* -------------------------
-       INTRO (full-screen hero)
-       ------------------------- */
-    .intro {
-      position: relative;
-      width:100%;
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:#fff;
-      overflow:hidden;
-    }
-
-    /* background image (replace url with your image) */
-    .intro__bg {
-      position:absolute;
-      inset:0;
-      background-image: url('assets/intro-bg-placeholder.jpg'); /* <-- Replace with the second picture you gave (cup image) */
-      background-size: cover;
-      background-position: center;
-      filter: contrast(1) saturate(.9);
-      transform-origin:center;
-    }
-
-    /* soft overlay so the text isn't harshly on top of the photo */
-    .intro__overlay {
-      position:absolute; inset:0;
-      background: linear-gradient(90deg, rgba(0,0,0,0.65), rgba(0,0,0,0.45));
-    }
-
-    .intro__content {
-      position:relative;
-      z-index:2;
-      max-width:1100px;
-      padding: 60px 20px;
-      display:flex;
-      align-items:center;
-      gap:40px;
-      width:100%;
-    }
-
-    .intro__cup {
-      flex:1 1 40%;
-      min-height:300px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      opacity:0.98;
-    }
-
-    .intro__text {
-      flex:1 1 50%;
-      padding: 10px 20px;
-    }
-
-    .intro__title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size:48px;
-      letter-spacing:2px;
-      color: #ffd66b; /* warm neon-ish accent */
-      text-shadow: 0 6px 24px rgba(0,0,0,0.6);
-      margin-bottom:8px;
-    }
-
-    .intro__quote {
-      color: #eee;
-      max-width:540px;
-      line-height:1.5;
-      margin-bottom:24px;
-      opacity:0.95;
-    }
-
-    .btn {
-      display:inline-block;
-      padding:16px 26px;
-      background:#fff;
-      color:#111;
-      font-weight:600;
-      border-radius:999px;
-      border: 1px solid rgba(255,255,255,0.4);
-      cursor:pointer;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-      transition: transform .18s ease, opacity .18s ease;
-    }
-    .btn:active { transform: translateY(1px) scale(.997); }
-
-    /* fade overlay for transitions */
-    .fade-layer {
-      position:fixed; inset:0; background:#000; pointer-events:none;
-      opacity:0; transition: opacity .45s ease; z-index:1000;
-    }
-    .fade-layer.visible { opacity: .9; pointer-events:auto; }
-
-    /* -------------------------
-       MAIN (scrollable page)
-       ------------------------- */
-    main { opacity:0; transition: opacity .45s ease; }
-    main.visible { opacity:1; }
-
-    .main-wrap { max-width:1200px; margin: 40px auto; padding: 0 20px 60px; }
-
-    /* -------------------------
-       IMAGE CAROUSEL (using your template)
-       ------------------------- */
-    .carousel-area { margin: 0 auto 48px; }
-    .container.carousel { max-width: 900px; position: relative; margin: auto; }
-    /* adjusted for better image fit */
-    .carousel-frame {
-      width:100%;
-      height:0;
-      padding-bottom: 100%; /* square aspect ratio for better menu display */
-      position:relative;
-      overflow:hidden;
-      border-radius:10px;
-      background:#d0d0d0;
-      box-shadow:0 6px 22px rgba(0,0,0,0.12);
-    }
-    .image-sliderfade {
-      display:none;
-      position:absolute;
-      inset:0;
-    }
-    .image-sliderfade img {
-      width:100%;
-      height:100%;
-      object-fit:contain;
-      display:block;
-      background:#1a1a1a;
-    }
-    .image-sliderfade .text {
-      color:#f2f2f2;
-      font-size:16px;
-      padding:14px 16px;
-      position:absolute;
-      right:10px;
-      bottom:10px;
-      width:40%;
-      background: rgba(0,0,0,0.55);
-      text-align:left;
-      border-radius:6px;
-    }
-    /* dots */
-    .carousel-dots { text-align:center; margin-top:14px; }
-    .dot {
-      height:15px; width:15px; margin:0 6px;
-      background:transparent;
-      border-radius:50%;
-      display:inline-block;
-      border:4px solid #ddd;
-      transition: border-color .3s ease;
-    }
-    .dot.active { border-color:#444; }
-
-    /* fade animation (as in your template) */
-    .fade {
-      -webkit-animation-name: fade-image;
-      -webkit-animation-duration: 1.2s;
-      animation-name: fade-image;
-      animation-duration: 1.2s;
-    }
-    @-webkit-keyframes fade-image { from { opacity: .4; } to { opacity:1; } }
-    @keyframes fade-image { from { opacity: .4; } to { opacity:1; } }
-
-    /* small screens adjustments for text overlay */
-    @media (max-width:640px) {
-      .intro__content { flex-direction:column; padding:40px 12px; gap:20px; }
-      .intro__title { font-size:28px; text-align:center; }
-      .intro__quote { text-align:center; }
-      .carousel-frame { padding-bottom: 56.25%; } /* 16:9 on smaller devices */
-      .image-sliderfade .text { width:70%; font-size:13px; right:8px; bottom:8px; padding:10px; }
-      .faqanswer, .togglefaq { width:100%; max-width: 100%; box-sizing:border-box; padding-left:20px; padding-right:20px; }
-    }
-
-    /* -------------------------
-       FAQ Collapse (using your template)
-       ------------------------- */
-    .faq-section { margin: 30px auto 60px; max-width:1086px; }
-    .togglefaq {
-      text-decoration:none; color:#222; font-size:15px; padding:12px 18px; line-height:20px;
-      display:block; border:1px solid #d0d0d0; width:100%; margin:0 0 -1px 0; background:#fff;
-      position:relative; cursor:pointer;
-    }
-    .togglefaq i { color:#218a6f; margin-right:16px; font-size:18px; float:left; }
-    .togglefaq span { display:inline-block; margin-left:6px; }
-    .faqanswer {
-      display:block; max-height:0; overflow:hidden; transition: max-height .33s ease, padding .25s ease;
-      background:#f3f3f3; padding:0 18px;
-    }
-    .faqanswer p { margin:12px 0 18px 0; color:#333; font-size:14px; line-height:1.45; }
-
-    .togglefaq.active { font-weight:700; background:#f8fff9; }
-
-    /* -------------------------
-       EXPANDING CARDS (your template adapted)
-       ------------------------- */
-    .cards { display:flex; width:80%; margin: 0 auto; gap:12px; align-items:stretch; }
-    .section {
-      background-size:cover; background-position:center; background-repeat:no-repeat;
-      height:60vh; cursor:pointer; flex:0.2; margin:8px; position:relative;
-      transition: all .7s ease-out; border-radius:10px; overflow:hidden;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-      display:flex; align-items:flex-end;
-    }
-    .section .card-label {
-      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%);
-      color:#fff; width:100%; padding:18px; display:block;
-      font-weight:700; font-size:18px;
-    }
-    .section.active { flex:3; }
-
-    /* color placeholders for the three cards (use BG images later) */
-    .one { background-color:#1b7a3b; } /* brazil green */
-    .two { background-color:#f0c419; } /* brazil yellow */
-    .three { background-color:#0b4da2; } /* brazil blue */
-    .section .inner-text { padding:18px; color:#fff; display:none; }
-    .section.active .inner-text { display:block; }
-
-    /* small screens: make cards stacked columns */
-    @media (max-width:900px) {
-      .cards { flex-direction:column; width:92%; }
-      .section { height:40vh; flex:1; margin:10px 0; }
-      .section.active { height:60vh; }
-    }
-
-    /* FOOTER */
-    footer { text-align:center; padding:26px 12px; color:#666; font-size:14px; margin-top:40px; }
-  </style>
-</head>
-<body>
-
-  <!-- FADE LAYER (used for intro fade-out/in) -->
-  <div class="fade-layer" id="fadeLayer"></div>
-
-  <!-- INTRO / HERO -->
-  <section class="intro" id="intro">
-    <div class="intro__bg" id="introBg"></div>
-    <div class="intro__overlay"></div>
-
-    <div class="intro__content">
-      <div class="intro__cup">
-        <!-- intentionally small decorative placeholder (not required) -->
-        <!-- You can remove this or place a small product image -->
-        <img src="assets/cup-placeholder.png" alt="cup" style="max-width:320px; width:60%; filter: drop-shadow(0 10px 30px rgba(0,0,0,.5));">
-        <!-- replace cup placeholder if desired -->
-      </div>
-
-      <div class="intro__text">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
-          <h1 class="intro__title">MORNING BOOST, EVERY SIP</h1>
-        </div>
-
-        <p class="intro__quote">"Inspired by the vibrant streets of Brazil, where every cup is brewed with warmth, culture, and the joy of living."</p>
-
-        <div style="margin-top:26px;">
-          <button class="btn" id="signupBtn">Sign Up Now</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT (hidden until intro fades) -->
-  <main id="mainContent" aria-hidden="true">
-    <div class="main-wrap">
-
-      <!-- IMAGE CAROUSEL (using your exact template structure) -->
-      <h2 class="center">PÃO E CAFÉ</h2>
-      <div class="carousel-area">
-        <div class="container carousel">
-          <div class="carousel-frame" id="carouselFrame">
-
-          <!-- slide 1 -->
-          <div class="image-sliderfade fade">
-            <img src="https://i.ibb.co/zV7n2bwz/1-1.png" alt="slide 1" border="0" />
-            <div class="text">MENU - Our Coffees</div>
-          </div>
-
-          <!-- slide 2 -->
-          <div class="image-sliderfade fade">
-            <img src="https://i.ibb.co/4bd027Y/2.png" alt="slide 2" border="0" />
-            <div class="text">MENU - Our Breads</div>
-          </div>
-
-          <!-- slide 3 -->
-          <div class="image-sliderfade fade">
-            <img src="https://i.ibb.co/GfJsqbvF/adobestock-1210523825-1.jpg" alt="slide 3" border="0" />
-            <div class="text">Our Bestsellers! - Café com Leite</div>
-          </div>
-
-          <!-- slide 4 -->
-          <div class="image-sliderfade fade">
-            <img src="https://i.ibb.co/CKQKsWMp/Screenshot-20251108-133730-Google.jpg" alt="slide 4" border="0" />
-            <div class="text">Our Bestsellers! - Pastel de Doco de Leite</div>
-          </div>
-
-            <div>
-
-          <br />
-          <div style="text-align:center" id="carouselDotsWrap">
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- FAQ (template markup you provided) -->
-      <h2 class="center">◇ ◇ ◇</h2>
-      <section class="faq-section" id="faqSection">
-        <a href="#" class="togglefaq"><i class="icon-plus">+</i><span>About our Cafe</span></a>
-        <div class="faqanswer">
-          <p>Been wanting to savor a brazillian style coffee and pastries? Step in to Pao e Cafe! inspired by the explosive flavors of Brazil. We serve rich, authentic  Brazilian coffee paired with sweet and savory freshly baked pastries. Bringing premium flavors that makes every taste memorable. “Take a taste of brazil in every serving”.</p>
-        </div>
-      </section>
-
-      <!-- EXPANDING CARDS (3 cards) -->
-      <h2 class="center">Discover Pao e Cafe</h2>
-      <section class="cards" id="expandingCards">
-        <div class="section one active" style="background-image: url('assets/card-brand-placeholder.jpg');">
-          <div class="card-label">Brand Identity</div>
-          <div class="inner-text">
-            <p>Our brand brings authentic Brazilian warmth and community. (Replace with your copy.)</p>
-          </div>
-        </div>
-
-        <div class="section two" style="background-image: url('assets/card-yt-placeholder.jpg');">
-          <div class="card-label">YouTube Channel</div>
-          <div class="inner-text">
-            <p>Visit our channel for weekly cafe tours and brewing tips. (Add link later.)</p>
-          </div>
-        </div>
-
-        <div class="section three" style="background-image: url('assets/card-tagline-placeholder.jpg');">
-          <div class="card-label">Our Tagline</div>
-          <div class="inner-text">
-            <p>Morning Boost, Every Sip — authentic flavors and cozy visuals.</p>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-    <footer>
-      © 2025 Pao e Cafe — Placeholder footer
-    </footer>
-  </main>
-
-  <script>
-    /* =====================
-       Intro fade -> main
-       ===================== */
-    const signupBtn = document.getElementById('signupBtn');
-    const fadeLayer = document.getElementById('fadeLayer');
-    const mainContent = document.getElementById('mainContent');
-    const introSection = document.getElementById('intro');
-
-    function fadeToMain() {
-      // fade overlay in
-      fadeLayer.classList.add('visible');
-
-      // after short delay, hide intro and show main
-      setTimeout(() => {
-        introSection.style.display = 'none';
-        mainContent.classList.add('visible');
-        mainContent.setAttribute('aria-hidden', 'false');
-        // fade overlay out
-        setTimeout(() => fadeLayer.classList.remove('visible'), 150);
-        // scroll to top of main content
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 450);
-    }
-
-    signupBtn.addEventListener('click', fadeToMain);
-
-
-    /* =====================
-       Image carousel (your template JS adapted)
-       - auto-advance slides
-       - dots reflect active
-       - uses classes 'image-sliderfade' and 'dot' like your template
-       ===================== */
-    (function carouselTemplate() {
-      let slideIndex = 0;
-      const slides = Array.from(document.getElementsByClassName('image-sliderfade'));
-      const dots = Array.from(document.getElementsByClassName('dot'));
-
-      function showSlides() {
-        slides.forEach(s => s.style.display = 'none');
-        // increment
-        slideIndex++;
-        if (slideIndex > slides.length) slideIndex = 1;
-        // reset dots
-        dots.forEach(d => d.className = d.className.replace(' active', ''));
-        // show current
-        const current = slides[slideIndex - 1];
-        if (current) {
-          current.style.display = 'block';
-          current.classList.add('fade');
-        }
-        if (dots[slideIndex - 1]) dots[slideIndex - 1].className += ' active';
-        setTimeout(showSlides, 2500); // change image every 2.5s
-      }
-
-      // set initial state (in case images are placeholders)
-      if (slides.length) showSlides();
-
-      // clicking a dot jumps to that slide
-      const dotsWrap = document.getElementById('carouselDotsWrap');
-      if (dotsWrap) {
-        dotsWrap.addEventListener('click', (e) => {
-          const idx = Array.from(dotsWrap.children).indexOf(e.target);
-          if (idx >= 0) {
-            // cancel auto-run by resetting slideIndex and show selected
-            slides.forEach(s => s.style.display = 'none');
-            dots.forEach(d => d.className = d.className.replace(' active',''));
-            slideIndex = idx + 1;
-            slides[slideIndex - 1].style.display = 'block';
-            dots[slideIndex - 1].className += ' active';
-          }
-        });
-      }
-    })();
-
-
-    /* =====================
-       FAQ collapse (vanilla)
-       Uses markup of template: <a class="togglefaq"><i class="icon-plus"></i> ...</a> followed by .faqanswer
-       Behavior mirrors jQuery code: toggle active, slide toggle
-       ===================== */
-    (function faqToggle() {
-      const toggles = Array.from(document.querySelectorAll('.togglefaq'));
-      toggles.forEach(toggle => {
-        toggle.addEventListener('click', (ev) => {
-          ev.preventDefault();
-          const thisEl = toggle;
-          const answer = thisEl.nextElementSibling;
-          // find other active toggles and close them
-          const others = toggles.filter(t => t !== thisEl && t.classList.contains('active'));
-          others.forEach(o => {
-            o.classList.remove('active');
-            const a = o.nextElementSibling;
-            if (a) { a.style.maxHeight = null; } // collapse
-            const icon = o.querySelector('i');
-            if (icon) { icon.textContent = '+'; icon.classList.remove('icon-minus'); icon.classList.add('icon-plus'); }
-          });
-
-          // toggle this
-          const isActive = thisEl.classList.contains('active');
-          if (isActive) {
-            thisEl.classList.remove('active');
-            if (answer) { answer.style.maxHeight = null; }
-            const icon = thisEl.querySelector('i');
-            if (icon) { icon.textContent = '+'; icon.classList.remove('icon-minus'); icon.classList.add('icon-plus'); }
-          } else {
-            thisEl.classList.add('active');
-            if (answer) {
-              answer.style.paddingTop = '12px';
-              answer.style.maxHeight = answer.scrollHeight + 20 + 'px';
-            }
-            const icon = thisEl.querySelector('i');
-            if (icon) { icon.textContent = '−'; icon.classList.remove('icon-plus'); icon.classList.add('icon-minus'); }
-          }
-        });
-      });
-      // initialize max-heights to 0
-      document.querySelectorAll('.faqanswer').forEach(a => { a.style.maxHeight = null; });
-    })();
-
-
-    /* =====================
-       Expanding cards (template JS)
-       - exactly three .section elements
-       - clicking makes that .section active and collapses others
-       ===================== */
-    (function expandingCards() {
-      const sections = Array.from(document.querySelectorAll('.section'));
-      if (!sections.length) return;
-      sections.forEach(s => {
-        s.addEventListener('click', () => {
-          sections.forEach(x => x.classList.remove('active'));
-          s.classList.add('active');
-          // scroll into view a bit (on mobile)
-          setTimeout(() => {
-            s.scrollIntoView({behavior:'smooth', block:'center'});
-          }, 300);
-        });
-      });
-    })();
-
-    /* =====================
-       Accessibility: allow pressing Enter on togglefaq anchors to open
-       ===================== */
-    document.querySelectorAll('.togglefaq').forEach(el => {
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
-      });
-    });
-  </script>
-</body>
-</html>
