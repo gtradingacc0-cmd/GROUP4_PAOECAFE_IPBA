@@ -227,10 +227,11 @@
 
     /* color placeholders for the three cards (use BG images later) */
     .one { background-color:#1b7a3b; } /* brazil green */
-    .two { background-color:#f0c419; } /* brazil yellow */
+    .two { background-color:#f0c419; align-items:stretch !important; } /* brazil yellow */
     .three { background-color:#0b4da2; } /* brazil blue */
     .section .inner-text { padding:18px; color:#fff; display:none; }
     .section.active .inner-text { display:block; }
+    .section.two.active .inner-text { display:flex; flex-direction:column; height:100%; padding:0; }
 
     /* small screens: make cards stacked columns */
     @media (max-width:900px) {
@@ -345,12 +346,16 @@
 
         <div class="section two" style="background-color:#f0c419;">
           <div class="card-label">YouTube Channel</div>
-          <div class="inner-text" style="color:#222; padding:30px; display:flex; flex-direction:column; gap:25px;">
-            <img src="assets/youtube-banner.png" alt="YouTube Channel" style="width:95%; max-width:700px; height:auto; border-radius:8px; margin:0 auto; box-shadow:0 4px 12px rgba(0,0,0,0.3);">
-            <p style="color:#222; text-align:center; margin:0; font-size:16px;">Visit our channel for weekly cafe tours and brewing tips.</p>
-            <a href="https://youtube.com/@pao_e_cafe?si=QjMyVM-lytECqsGY" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:12px 24px; background:#ff0000; color:#fff; text-decoration:none; border-radius:6px; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,0.3); transition:transform 0.2s ease; align-self:center;">
-              Visit Our YouTube
-            </a>
+          <div class="inner-text" style="color:#222;">
+            <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:30px 30px 20px 30px;">
+              <img src="assets/youtube-banner.png" alt="YouTube Channel" style="width:100%; height:auto; max-height:100%; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.3); object-fit:contain;">
+            </div>
+            <div style="flex:0; padding:20px 30px 30px 30px; display:flex; flex-direction:column; gap:15px; align-items:center;">
+              <p style="color:#222; text-align:center; margin:0; font-size:16px;">Visit our channel for weekly cafe tours and brewing tips.</p>
+              <a href="https://youtube.com/@pao_e_cafe?si=QjMyVM-lytECqsGY" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:12px 24px; background:#ff0000; color:#fff; text-decoration:none; border-radius:6px; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,0.3); transition:transform 0.2s ease;">
+                Visit Our YouTube
+              </a>
+            </div>
           </div>
         </div>
 
